@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Select Domain</title>
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div id="loading-screen">
+    <div class="loader"></div>
+    <p>🤖 AI evaluating your skills and domain compatibility...</p>
+    </div>
+    <div class="navbar">
+    <img src="{{ url_for('static', filename='images/logo.png') }}" class="logo-icon">
+    <div class="logo-text">AI Resume Screening</div>
+    </div>
+
+    <div class="container">
+    <div class="page-content">
+    <div class="progress-steps">
+    <div class="step done">
+    <div class="circle">1</div>
+    <p>Resume Upload</p>
+    </div>
+    <div class="line done"></div>
+    <div class="step active">
+    <div class="circle">2</div>
+    <p>Domain Selection</p>
+    </div>
+    <div class="line"></div>
+    <div class="step">
+    <div class="circle">3</div>
+    <p>Evaluation Result</p>
+    </div>
+
+</div>
+    <div class="card">
+    <h1>Select Your Domain</h1>
+
+    {% if recommended %}
+        <div class="ai-recommend">
+
+        ⭐ AI Recommended: <b>{{ recommended }}</b>
+
+        </div>
+
+        <p class="subtitle">
+        Based on your resume, we recommend choosing {{ recommended }},
+        but you can select a different domain if you'd like.
+        </p>
+    {% endif %}
+
+    <form method="POST">
+
+        <select name="domain" class="domain-select" required>
+            {% for domain in domains %}
+                <option value="{{ domain }}"
+                    {% if domain == recommended %} selected {% endif %}>
+                    {{ domain }}
+                </option>
+            {% endfor %}
+        </select>
+        <p id="domain-desc" class="domain-desc"></p>
+    
+
+        <br><br>
+        <div class="btn-center">
+        <button type="submit" onclick="showLoading()">
+            Confirm & Evaluate results
+        </button>
+        </div>
+    </form>
+</div>
+</div>
+</div>
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Resume Screening System</title>
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div id="loading-screen">
+
+    <div class="loader"></div>
+
+    <p>AI is analyzing your resume...</p>
+
+    </div>
+
+    <div class="navbar">
+    <img class="logo-icon"
+    src="{{ url_for('static', filename='images/logo.png') }}">
+    <div class="logo-text">AI Based Resume Screening</div>
+    </div>
+    <h1>Upload your Resume</h1>
+    <p class="subtitle">
+    Get instant, AI-driven evaluation of your resume
+    to help land your dream job.
+    </p>
+
+<div class="container">
+<div class="page-content">
+<div class="progress-steps">
+<div class="step active">
+<div class="circle">1</div>
+<p>Resume Upload</p>
+</div>
+<div class="line"></div>
+<div class="step">
+<div class="circle">2</div>
+<p>Domain Selection</p>
+</div>
+<div class="line"></div>
+<div class="step">
+<div class="circle">3</div>
+<p>Evaluation Result</p>
+</div>
+</div>
+<div class="card upload-card">
+
+    <form method="POST" enctype="multipart/form-data">
+        <div class="upload-box">
+        
+        <div class="upload-icon">
+        <img src="{{ url_for('static', filename='images/upload_icon.png') }}">
+        </div>
+        <p>Drag and Drop Your Resume Here</p>
+
+        <span>or</span>
+
+        <label for="resume" class="file-label">Choose Resume</label>
+        <input type="file" id="resume" name="resume" required>
+        <p id="file-name" class="file-text"></p>
+        <p id="upload-success"></p>
+</div>
+        <br><br>
+        <button type="submit" onclick="showLoading()">Analyze Resume</button>
+    </form>
+</div>
+</div>
+</div>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>

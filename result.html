@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Evaluation Result</title>
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="navbar">
+<img src="{{ url_for('static', filename='images/logo.png') }}" class="logo-icon">
+<div class="logo-text">AI Resume Screening</div>
+</div>
+
+<div class="container">
+<div class="result-layout">
+<div class="result-main-container">
+    
+
+<h1 class="result-title">Resume Evaluation Result</h1>
+
+<div class="title-glow-line"></div>
+
+<p class="result-subtitle">
+
+Your resume has been analyzed using our AI hybrid scoring model.
+</p>
+
+<div class="result-top-container">
+<div class="top-section">
+
+<!-- LEFT SIDE FIT SCORE -->
+    <div class="score-card">
+
+    <div class="score-circle
+{% set score = hybrid_score|replace('%','')|float %}
+{% if score < 40 %}
+low-score
+{% elif score < 70 %}
+medium-score
+{% else %}
+high-score
+{% endif %}
+"
+style="--score: {{ hybrid_score|replace('%','') }}">
+        <svg class="progress-ring" width="180" height="180">
+
+        <circle
+        class="progress-bg"
+        cx="90"
+        cy="90"
+        r="65"
+        />
+
+        <circle
+        class="progress-value"
+        cx="90"
+        cy="90"
+        r="65"
+        />
+
+        </svg>
+
+        <div class="score-text" id="score-value">
+        {{ hybrid_score }}%
+        </div>
+
+        </div>
+
+        <p class="score-label">{{ decision }}</p>
+
+    <div class="score-legend">
+    <div class="legend">
+    <span class="dot red"></span> Low Match
+    </div>
+
+    <div class="legend">
+    <span class="dot yellow"></span> Moderate Match
+    </div>
+
+    <div class="legend">
+    <span class="dot green"></span> Strong Match
+    </div>
+    </div>
+
+    </div>
+
+    <!-- RIGHT SIDE 2x2 CARDS -->
+    <div class="score-grid">
+
+        <div class="mini-card">
+        <p class="mini-title">Semantic Score</p>
+        <p class="mini-value">{{ semantic_score }}</p>
+        </div>
+
+        <div class="mini-card">
+        <p class="mini-title">Keyword Score</p>
+        <p class="mini-value">{{ keyword_score }}</p>
+        </div>
+
+        <div class="mini-card">
+        <p class="mini-title">Selected Domain</p>
+        <p class="mini-value">{{ domain }}</p>
+        </div>
+
+        <div class="mini-card">
+        <p class="mini-title">Confidence</p>
+        <p class="mini-value">{{ confidence }}</p>
+        </div>
+
+    </div>
+    </div>
+    </div>
+
+    <div class="ai-insight-card full-width">
+    <h3>AI Insight</h3>
+    <p>
+    Your resume shows good alignment with <b>{{ domain }}</b> roles.
+    Adding skills like 
+    {% for skill in missing_skills %}
+    <b>{{ skill }}</b>{% if not loop.last %}, {% endif %}
+    {% endfor %}
+    could significantly improve your match score.
+    </p>
+    </div>
+
+    </div>
+    <div class="card explanation-card">
+
+    <p>
+    This evaluation is based on a hybrid scoring system that combines
+    semantic similarity and keyword matching between the resume and
+    domain skill requirements.
+    </p>
+
+    <p>
+    Hybrid Score: <b>{{ hybrid_score }}%</b>
+    </p>
+
+    </div>
+
+    <div class="skills-grid">
+
+<div class="skills-card">
+
+<h3>Matched Skills</h3>
+
+<div class="skills-list">
+
+{% for skill in matched_skills %}
+<span class="tag tag-green">{{ skill }}</span>
+{% endfor %}
+
+</div>
+
+</div>
+
+
+<div class="skills-card">
+
+<h3>Missing Skills</h3>
+
+<div class="skills-list">
+
+{% for skill in missing_skills %}
+<span class="tag tag-red">{{ skill }}</span>
+{% endfor %}
+
+</div>
+
+</div>
+
+</div>
+<div class="result-actions">
+
+<a href="/" class="action-btn primary-btn">
+🔄 Analyze Another Resume
+</a>
+
+<a href="{{ url_for('download_report') }}" class="secondary-btn" target="_blank">
+⬇ View full AI Report
+</a>
+
+</div>
+
+</div> <!-- result-main-container -->
+</div> <!-- result-layout -->
+</div> <!-- container -->
+
+
+<script>
+
+window.addEventListener("load", function(){
+
+const circle = document.querySelector(".progress-value");
+const scoreCircle = document.querySelector(".score-circle");
+const scoreText = document.getElementById("score-value");
+
+const score = parseFloat(getComputedStyle(scoreCircle).getPropertyValue("--score"));
+
+const circumference = 408;
+const offset = circumference - (circumference * score / 100);
+
+/* Animate ring */
+
+setTimeout(()=>{
+circle.style.strokeDashoffset = offset;
+},200);
+
+/* Animate number */
+
+let current = 0;
+const duration = 1500;
+const stepTime = 20;
+const increment = score / (duration / stepTime);
+
+const counter = setInterval(()=>{
+
+current += increment;
+
+if(current >= score){
+current = score;
+clearInterval(counter);
+}
+
+scoreText.textContent = current.toFixed(2) + "%";
+
+},stepTime);
+
+});
+
+</script>
+
+</body>
+</html>
